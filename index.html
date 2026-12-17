@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://xxxxxxxxxxxxxxxxxxxx.supabase.co; connect-src 'self' https://xxxxxxxxxxxxxxxxxxxx.supabase.co wss://xxxxxxxxxxxxxxxxxxxx.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lock In League</title>
+<meta name="description" content="A fantasy-football-style league where friends earn points for locking in.">
+<meta name="theme-color" content="#0a2a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lock In">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+ <header>
+  <div class="top"><h1 id="title">Lock In League</h1><button class="btn sm" id="refresh" hidden>Refresh</button></div>
+  <div class="sub" id="wk"></div>
+ </header>
+ <main id="main"><p class="note">Loading…</p></main>
+ <nav id="nav" hidden>
+  <button data-t="matchup">Matchup</button>
+  <button data-t="feed">Feed</button>
+  <button class="plus" id="openLog">+ Log</button>
+  <button data-t="standings">Standings</button>
+  <button data-t="more">More</button>
+ </nav>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="logH">
+ <form class="panel" id="logForm" novalidate>
+  <div class="top"><h2 id="logH" class="m0">Log it</h2><button type="button" class="btn" id="closeLog">Close</button></div>
+  <p class="note">No photo means half points. Friends can call cap on anything.</p>
+  <div class="seg" id="seg"></div>
+  <div id="opts"></div>
+  <div class="min" id="minBox"><label class="f" for="mins">Minutes</label><input type="number" id="mins" inputmode="numeric" min="1" max="600" step="1" value="60"></div>
+  <label class="f" for="day">Day</label>
+  <select id="day"></select>
+  <label class="f" for="photo">Photo proof</label>
+  <input type="file" id="photo" accept="image/*">
+  <label class="f" for="note">Note (optional)</label>
+  <input type="text" id="note" maxlength="80" autocomplete="off" placeholder="Leg day, chem homework…">
+  <div class="mt"><button class="btn main" type="submit" id="logBtn">Log it</button></div>
+ </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/supabase-2.45.4.js"></script>
+<script src="config.js"></script>
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
